@@ -1,0 +1,8 @@
+<RCC>
+  <qresource prefix="/usb-swiss-knife">
+    <file>icons/usb-swiss-knife.svg</file>
+    <file>icons/chevron.svg</file>
+    <file>icons/chevron-up.svg</file>
+    <file alias="LICENSE">../LICENSE</file>
+  </qresource>
+</RCC>

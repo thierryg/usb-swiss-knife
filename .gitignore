@@ -1,0 +1,13 @@
+/build*/
+/dist/
+*.user
+.cache/
+compile_commands.json
+
+# Temporary files of sshfs, for files deleted while they are open
+.fuse_hidden*
+
+__pycache__/
+
+# Specifications of the USB-IF: their license forbids publishing them again.
+/docs/references/usb-if/

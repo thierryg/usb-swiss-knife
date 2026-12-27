@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=USB Swiss Knife
+GenericName=USB Toolbox
+Comment=Inspect USB devices, format, encrypt, erase and recover USB drives
+Exec=usb-swiss-knife
+Icon=usb-swiss-knife
+Terminal=false
+Categories=System;Qt;
+Keywords=usb;drive;stick;format;partition;encrypt;luks;veracrypt;erase;iso;boot;recovery;forensic;webcam;
+StartupNotify=true
+StartupWMClass=usb-swiss-knife
+Actions=storage;boot;
+
+[Desktop Action storage]
+Name=USB drives
+Exec=usb-swiss-knife --page storage
+
+[Desktop Action boot]
+Name=Create a bootable drive
+Exec=usb-swiss-knife --page boot

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: release
+            options: -DCMAKE_BUILD_TYPE=Release -DUSK_WARNINGS_AS_ERRORS=ON
+          - name: sanitizers
+            options: -DCMAKE_BUILD_TYPE=Debug -DUSK_SANITIZERS=ON
+    name: test (${{ matrix.name }})
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-14 cmake ninja-build qt6-base-dev qt6-svg-dev libgl-dev \
+            qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libarchive-dev libssl-dev libudev-dev \
+            libgtest-dev libgmock-dev shellcheck cryptsetup-bin e2fsprogs
+      - run: cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=g++-14 ${{ matrix.options }}
+      - run: cmake --build build
+      - run: ctest --test-dir build --parallel 4 --output-on-failure
+        env:
+          ASAN_OPTIONS: detect_leaks=0
+
+  install:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["debian:12", "ubuntu:22.04", "ubuntu:24.04", "fedora:latest", "rockylinux:9"]
+    name: install (${{ matrix.image }})
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install, run and uninstall in a container
+        run: tests/scripts/test_container.sh "${{ matrix.image }}"

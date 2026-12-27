@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>USB Swiss Knife</vendor>
+  <icon_name>usb-swiss-knife</icon_name>
+
+  <!-- One authentication for each operation: the answer is never kept (no auth_admin_keep). -->
+  <action id="io.github.thierryg.usbswissknife.helper">
+    <description>Change or read a USB drive</description>
+    <description xml:lang="fr">Modifier ou lire un disque USB</description>
+    <description xml:lang="de">Ein USB-Laufwerk ändern oder lesen</description>
+    <description xml:lang="nl">Een USB-station wijzigen of lezen</description>
+    <description xml:lang="es">Modificar o leer una unidad USB</description>
+    <description xml:lang="it">Modificare o leggere un'unità USB</description>
+    <description xml:lang="pt">Alterar ou ler uma unidade USB</description>
+    <description xml:lang="id">Mengubah atau membaca drive USB</description>
+    <description xml:lang="zh_TW">變更或讀取 USB 磁碟</description>
+    <description xml:lang="ja">USB ドライブの変更または読み取り</description>
+    <description xml:lang="ru">Изменение или чтение USB-накопителя</description>
+    <description xml:lang="ko">USB 드라이브 변경 또는 읽기</description>
+    <message>Authentication is required to work on the USB drive</message>
+    <message xml:lang="fr">Une authentification est nécessaire pour intervenir sur le disque USB</message>
+    <message xml:lang="de">Für die Arbeit am USB-Laufwerk ist eine Authentifizierung erforderlich</message>
+    <message xml:lang="nl">Authenticatie is vereist om met het USB-station te werken</message>
+    <message xml:lang="es">Se necesita autenticación para trabajar en la unidad USB</message>
+    <message xml:lang="it">È necessaria l'autenticazione per operare sull'unità USB</message>
+    <message xml:lang="pt">É necessária autenticação para trabalhar na unidade USB</message>
+    <message xml:lang="id">Autentikasi diperlukan untuk bekerja pada drive USB</message>
+    <message xml:lang="zh_TW">需要驗證身分才能操作 USB 磁碟</message>
+    <message xml:lang="ja">USB ドライブを操作するには認証が必要です</message>
+    <message xml:lang="ru">Для работы с USB-накопителем требуется аутентификация</message>
+    <message xml:lang="ko">USB 드라이브 작업을 하려면 인증이 필요합니다</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">@CMAKE_INSTALL_FULL_LIBEXECDIR@/usb-swiss-knife-helper</annotate>
+  </action>
+</policyconfig>

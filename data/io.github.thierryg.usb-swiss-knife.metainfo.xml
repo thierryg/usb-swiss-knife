@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.thierryg.usb-swiss-knife</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>USB Swiss Knife</name>
+  <summary>Inspect, prepare, protect, erase and recover USB devices</summary>
+  <description>
+    <p>USB Swiss Knife shows the tree of the USB devices and gives a tool for each kind of device.</p>
+    <ul>
+      <li>Format, partition and encrypt drives (LUKS and VeraCrypt), and open BitLocker drives</li>
+      <li>Create bootable drives, with persistent storage</li>
+      <li>Erase drives so that their data cannot be recovered</li>
+      <li>Find and recover lost files</li>
+      <li>Test cameras, microphones, printers, scanners, telephones and serial ports</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/thierryg/usb-swiss-knife</url>
+  <launchable type="desktop-id">usb-swiss-knife.desktop</launchable>
+  <provides>
+    <binary>usb-swiss-knife</binary>
+    <binary>usb-swiss-knife-cli</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-27"/>
+  </releases>
+</component>
