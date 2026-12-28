@@ -1255,6 +1255,10 @@
             <source>Replace the mode with TAG+="uaccess", which is limited to the active session.</source>
             <translation>Ganti mode dengan TAG+="uaccess", yang terbatas pada sesi aktif.</translation>
         </message>
+        <message>
+            <source>%1 is not a program.</source>
+            <translation>%1 bukan program.</translation>
+        </message>
     </context>
     <context>
         <name>usk::AboutDialog</name>
@@ -2977,6 +2981,22 @@ Pilih Ya sebelum mengirim laporan kepada orang lain.</translation>
             <source>The history stays on this computer.</source>
             <translation>Riwayat tetap berada di komputer ini.</translation>
         </message>
+        <message>
+            <source>File manager</source>
+            <translation>Pengelola berkas</translation>
+        </message>
+        <message>
+            <source>Program that opens the volumes of the drives.</source>
+            <translation>Program yang membuka volume pada drive.</translation>
+        </message>
+        <message>
+            <source>Other program…</source>
+            <translation>Program lain…</translation>
+        </message>
+        <message>
+            <source>Select a file manager</source>
+            <translation>Pilih pengelola berkas</translation>
+        </message>
     </context>
     <context>
         <name>usk::StoragePage</name>
@@ -3151,6 +3171,14 @@ Pilih Ya sebelum mengirim laporan kepada orang lain.</translation>
         <message>
             <source>Disk images (*.img *.dd *.raw)</source>
             <translation>Image disk (*.img *.dd *.raw)</translation>
+        </message>
+        <message>
+            <source>Open in the file manager</source>
+            <translation>Buka di pengelola berkas</translation>
+        </message>
+        <message>
+            <source>Mounts the volume first when necessary. The program is selected in the settings.</source>
+            <translation>Mengaitkan volume terlebih dahulu jika perlu. Program dipilih di pengaturan.</translation>
         </message>
     </context>
     <context>

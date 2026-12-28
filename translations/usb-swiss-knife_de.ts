@@ -1255,6 +1255,10 @@
             <source>Replace the mode with TAG+="uaccess", which is limited to the active session.</source>
             <translation>Ersetzen Sie den Modus durch TAG+="uaccess", das auf die aktive Sitzung beschränkt ist.</translation>
         </message>
+        <message>
+            <source>%1 is not a program.</source>
+            <translation>%1 ist kein Programm.</translation>
+        </message>
     </context>
     <context>
         <name>usk::AboutDialog</name>
@@ -2977,6 +2981,22 @@ Wählen Sie „Ja“, bevor Sie den Bericht an jemanden senden.</translation>
             <source>The history stays on this computer.</source>
             <translation>Der Verlauf bleibt auf diesem Computer.</translation>
         </message>
+        <message>
+            <source>File manager</source>
+            <translation>Dateimanager</translation>
+        </message>
+        <message>
+            <source>Program that opens the volumes of the drives.</source>
+            <translation>Programm, das die Datenträger der Laufwerke öffnet.</translation>
+        </message>
+        <message>
+            <source>Other program…</source>
+            <translation>Anderes Programm…</translation>
+        </message>
+        <message>
+            <source>Select a file manager</source>
+            <translation>Dateimanager auswählen</translation>
+        </message>
     </context>
     <context>
         <name>usk::StoragePage</name>
@@ -3151,6 +3171,14 @@ Wählen Sie „Ja“, bevor Sie den Bericht an jemanden senden.</translation>
         <message>
             <source>Disk images (*.img *.dd *.raw)</source>
             <translation>Laufwerksabbilder (*.img *.dd *.raw)</translation>
+        </message>
+        <message>
+            <source>Open in the file manager</source>
+            <translation>Im Dateimanager öffnen</translation>
+        </message>
+        <message>
+            <source>Mounts the volume first when necessary. The program is selected in the settings.</source>
+            <translation>Hängt den Datenträger bei Bedarf zuerst ein. Das Programm wird in den Einstellungen ausgewählt.</translation>
         </message>
     </context>
     <context>

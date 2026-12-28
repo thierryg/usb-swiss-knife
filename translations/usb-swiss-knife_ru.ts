@@ -1255,6 +1255,10 @@
             <source>Replace the mode with TAG+="uaccess", which is limited to the active session.</source>
             <translation>Замените права доступа (MODE) на TAG+="uaccess": этот доступ ограничен активным сеансом.</translation>
         </message>
+        <message>
+            <source>%1 is not a program.</source>
+            <translation>%1 не является программой.</translation>
+        </message>
     </context>
     <context>
         <name>usk::AboutDialog</name>
@@ -2977,6 +2981,22 @@ Choose Yes before sending the report to someone.</source>
             <source>The history stays on this computer.</source>
             <translation>Журнал хранится только на этом компьютере.</translation>
         </message>
+        <message>
+            <source>File manager</source>
+            <translation>Файловый менеджер</translation>
+        </message>
+        <message>
+            <source>Program that opens the volumes of the drives.</source>
+            <translation>Программа, которая открывает тома накопителей.</translation>
+        </message>
+        <message>
+            <source>Other program…</source>
+            <translation>Другая программа…</translation>
+        </message>
+        <message>
+            <source>Select a file manager</source>
+            <translation>Выберите файловый менеджер</translation>
+        </message>
     </context>
     <context>
         <name>usk::StoragePage</name>
@@ -3151,6 +3171,14 @@ Choose Yes before sending the report to someone.</source>
         <message>
             <source>Disk images (*.img *.dd *.raw)</source>
             <translation>Образы дисков (*.img *.dd *.raw)</translation>
+        </message>
+        <message>
+            <source>Open in the file manager</source>
+            <translation>Открыть в файловом менеджере</translation>
+        </message>
+        <message>
+            <source>Mounts the volume first when necessary. The program is selected in the settings.</source>
+            <translation>При необходимости сначала подключает том. Программа выбирается в настройках.</translation>
         </message>
     </context>
     <context>

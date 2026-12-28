@@ -49,7 +49,7 @@ MainWindow::MainWindow(AppModel& model, QWidget* parent) : QMainWindow(parent)
 
     auto* devices = new DevicesPage(model);
     auto* security = new SecurityPage(model);
-    auto* settings = new SettingsPage;
+    auto* settings = new SettingsPage(model.services().runner);
     addPage("devices", tr("Devices"), devices);
     addPage("storage", tr("Drives"), new StoragePage(model));
     addPage("boot", tr("Bootable drive"), new BootPage(model));

@@ -1,6 +1,7 @@
 #include "gui/Setup.h"
 
 #include "core/common/FileSystem.h"
+#include "gui/FileManagers.h"
 #include "gui/Languages.h"
 #include "gui/MainWindow.h"
 #include "gui/SingleInstance.h"
@@ -127,14 +128,45 @@ TEST(StoragePageTest, ActionsDependOnTheVolume)
     EXPECT_TRUE(enabled("mount"));
     EXPECT_EQ(child<QPushButton>(&page, "mount")->text(), "Unmount");
     EXPECT_FALSE(enabled("passphrases"));
+    EXPECT_TRUE(enabled("openVolume"));
     EXPECT_TRUE(enabled("wipeFree"));
     volumes->setCurrentItem(disk->child(1));
     EXPECT_FALSE(enabled("mount"));
+    EXPECT_FALSE(enabled("openVolume"));
     EXPECT_TRUE(enabled("unlock"));
     EXPECT_TRUE(enabled("passphrases"));
     volumes->setCurrentItem(disk);
     EXPECT_FALSE(enabled("formatPartition"));
     EXPECT_FALSE(enabled("delete"));
+}
+
+TEST(StoragePageTest, OpensAVolumeInTheFileManager)
+{
+    SimulatedComputer computer;
+    StoragePage page(*computer.model);
+    auto* volumes = child<QTreeWidget>(&page, "volumes");
+    volumes->setCurrentItem(volumes->topLevelItem(0)->child(0));
+    FileManagers::select({});
+    click(&page, "openVolume");
+    FileManagers::select("nemo");
+    click(&page, "openVolume");
+    FileManagers::select({});
+    EXPECT_EQ(computer.launched, (QList<QStringList>{{"/usr/bin/xdg-open", "/media/user/PUBLIC"},
+                                                     {"/usr/bin/nemo", "/media/user/PUBLIC"}}));
+}
+
+TEST(FileManagersTest, ReportsAMissingProgram)
+{
+    SimulatedComputer computer;
+    computer.runner.setMissing({"nemo"});
+    for (const QString program : {"nemo", "/nonexistent/manager", "/etc/passwd"}) {
+        FileManagers::select(program);
+        const auto status = FileManagers::open(computer.model->services(), "/media");
+        ASSERT_FALSE(status) << program.toStdString();
+        EXPECT_EQ(status.error().code, ErrorCode::NotFound);
+    }
+    FileManagers::select({});
+    EXPECT_TRUE(computer.launched.isEmpty());
 }
 
 TEST(StoragePageTest, WithoutADriveNothingIsPossible)
@@ -459,7 +491,8 @@ TEST(SecurityPageTest, ShowsFindingsAndHistory)
 
 TEST(SettingsPageTest, SavesTheChoices)
 {
-    SettingsPage page;
+    const FakeRunner runner;
+    SettingsPage page(runner);
     QSignalSpy spy(&page, &SettingsPage::languageChanged);
     auto* language = child<QComboBox>(&page, "language");
     EXPECT_EQ(language->count(), 12);
@@ -468,6 +501,28 @@ TEST(SettingsPageTest, SavesTheChoices)
     emit language->activated(french);
     EXPECT_EQ(QSettings().value("language").toString(), "fr");
     EXPECT_EQ(spy.size(), 1);
+}
+
+TEST(SettingsPageTest, SelectsTheFileManager)
+{
+    FakeRunner runner;
+    runner.setMissing({"dolphin"});
+    FileManagers::select({});
+    {
+        SettingsPage page(runner);
+        auto* choice = child<QComboBox>(&page, "fileManager");
+        EXPECT_EQ(choice->currentIndex(), 0);
+        EXPECT_EQ(choice->findData("dolphin"), -1);
+        const int nautilus = choice->findData("nautilus");
+        ASSERT_GT(nautilus, 0);
+        choice->setCurrentIndex(nautilus);
+        emit choice->activated(nautilus);
+        EXPECT_EQ(FileManagers::selected(), "nautilus");
+    }
+    FileManagers::select("/opt/tools/my-manager");
+    SettingsPage page(runner);
+    EXPECT_EQ(child<QComboBox>(&page, "fileManager")->currentText(), "my-manager");
+    FileManagers::select({});
 }
 
 TEST(AboutDialogTest, ShowsTheLicenseAndTheRepository)

@@ -1255,6 +1255,10 @@
             <source>Replace the mode with TAG+="uaccess", which is limited to the active session.</source>
             <translation>モードを TAG+="uaccess" に置き換えてください。アクセスがアクティブなセッションに限定されます。</translation>
         </message>
+        <message>
+            <source>%1 is not a program.</source>
+            <translation>%1 はプログラムではありません。</translation>
+        </message>
     </context>
     <context>
         <name>usk::AboutDialog</name>
@@ -2977,6 +2981,22 @@ Choose Yes before sending the report to someone.</source>
             <source>The history stays on this computer.</source>
             <translation>履歴はこのコンピューターにのみ保存されます。</translation>
         </message>
+        <message>
+            <source>File manager</source>
+            <translation>ファイルマネージャー</translation>
+        </message>
+        <message>
+            <source>Program that opens the volumes of the drives.</source>
+            <translation>ドライブのボリュームを開くプログラム。</translation>
+        </message>
+        <message>
+            <source>Other program…</source>
+            <translation>その他のプログラム…</translation>
+        </message>
+        <message>
+            <source>Select a file manager</source>
+            <translation>ファイルマネージャーを選択</translation>
+        </message>
     </context>
     <context>
         <name>usk::StoragePage</name>
@@ -3151,6 +3171,14 @@ Choose Yes before sending the report to someone.</source>
         <message>
             <source>Disk images (*.img *.dd *.raw)</source>
             <translation>ディスクイメージ (*.img *.dd *.raw)</translation>
+        </message>
+        <message>
+            <source>Open in the file manager</source>
+            <translation>ファイルマネージャーで開く</translation>
+        </message>
+        <message>
+            <source>Mounts the volume first when necessary. The program is selected in the settings.</source>
+            <translation>必要に応じて、先にボリュームをマウントします。プログラムは設定で選択します。</translation>
         </message>
     </context>
     <context>

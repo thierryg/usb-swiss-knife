@@ -1255,6 +1255,10 @@
             <source>Replace the mode with TAG+="uaccess", which is limited to the active session.</source>
             <translation>請以 TAG+="uaccess" 取代該模式，其權限僅限於使用中的工作階段。</translation>
         </message>
+        <message>
+            <source>%1 is not a program.</source>
+            <translation>%1 不是程式。</translation>
+        </message>
     </context>
     <context>
         <name>usk::AboutDialog</name>
@@ -2977,6 +2981,22 @@ Choose Yes before sending the report to someone.</source>
             <source>The history stays on this computer.</source>
             <translation>歷史記錄只會保留在這部電腦上。</translation>
         </message>
+        <message>
+            <source>File manager</source>
+            <translation>檔案管理員</translation>
+        </message>
+        <message>
+            <source>Program that opens the volumes of the drives.</source>
+            <translation>用來開啟磁碟機中磁碟區的程式。</translation>
+        </message>
+        <message>
+            <source>Other program…</source>
+            <translation>其他程式…</translation>
+        </message>
+        <message>
+            <source>Select a file manager</source>
+            <translation>選擇檔案管理員</translation>
+        </message>
     </context>
     <context>
         <name>usk::StoragePage</name>
@@ -3151,6 +3171,14 @@ Choose Yes before sending the report to someone.</source>
         <message>
             <source>Disk images (*.img *.dd *.raw)</source>
             <translation>磁碟映像檔 (*.img *.dd *.raw)</translation>
+        </message>
+        <message>
+            <source>Open in the file manager</source>
+            <translation>在檔案管理員中開啟</translation>
+        </message>
+        <message>
+            <source>Mounts the volume first when necessary. The program is selected in the settings.</source>
+            <translation>必要時會先掛載磁碟區。可在設定中選擇程式。</translation>
         </message>
     </context>
     <context>

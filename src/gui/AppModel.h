@@ -10,6 +10,9 @@
 #include "core/usb/UsbInventory.h"
 
 #include <QObject>
+#include <QProcess>
+
+#include <functional>
 
 namespace usk {
 
@@ -24,6 +27,11 @@ struct Services
     QString historyFile{};       ///< Empty: the history is not saved.
     QStringList helperCommand{}; ///< Replaces pkexec in the tests.
     QStringList udevDirectories{"/etc/udev/rules.d"};
+    /// Starts another graphical program and does not wait for its end.
+    std::function<bool(const QString& program, const QStringList& arguments)> launch{
+        [](const QString& program, const QStringList& arguments) {
+            return QProcess::startDetached(program, arguments);
+        }};
 };
 
 /// Current devices and drives. The pages read them again after changed().

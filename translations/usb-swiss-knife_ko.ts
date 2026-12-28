@@ -1255,6 +1255,10 @@
             <source>Replace the mode with TAG+="uaccess", which is limited to the active session.</source>
             <translation>모드를 활성 세션으로 제한되는 TAG+="uaccess"로 바꾸십시오.</translation>
         </message>
+        <message>
+            <source>%1 is not a program.</source>
+            <translation>%1은(는) 프로그램이 아닙니다.</translation>
+        </message>
     </context>
     <context>
         <name>usk::AboutDialog</name>
@@ -2977,6 +2981,22 @@ Choose Yes before sending the report to someone.</source>
             <source>The history stays on this computer.</source>
             <translation>기록은 이 컴퓨터에만 남습니다.</translation>
         </message>
+        <message>
+            <source>File manager</source>
+            <translation>파일 관리자</translation>
+        </message>
+        <message>
+            <source>Program that opens the volumes of the drives.</source>
+            <translation>드라이브의 볼륨을 여는 프로그램입니다.</translation>
+        </message>
+        <message>
+            <source>Other program…</source>
+            <translation>다른 프로그램…</translation>
+        </message>
+        <message>
+            <source>Select a file manager</source>
+            <translation>파일 관리자 선택</translation>
+        </message>
     </context>
     <context>
         <name>usk::StoragePage</name>
@@ -3151,6 +3171,14 @@ Choose Yes before sending the report to someone.</source>
         <message>
             <source>Disk images (*.img *.dd *.raw)</source>
             <translation>디스크 이미지 (*.img *.dd *.raw)</translation>
+        </message>
+        <message>
+            <source>Open in the file manager</source>
+            <translation>파일 관리자에서 열기</translation>
+        </message>
+        <message>
+            <source>Mounts the volume first when necessary. The program is selected in the settings.</source>
+            <translation>필요하면 먼저 볼륨을 마운트합니다. 프로그램은 설정에서 선택합니다.</translation>
         </message>
     </context>
     <context>

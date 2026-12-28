@@ -1255,6 +1255,10 @@
             <source>Replace the mode with TAG+="uaccess", which is limited to the active session.</source>
             <translation>Substitua o modo por TAG+="uaccess", que se limita à sessão ativa.</translation>
         </message>
+        <message>
+            <source>%1 is not a program.</source>
+            <translation>%1 não é um programa.</translation>
+        </message>
     </context>
     <context>
         <name>usk::AboutDialog</name>
@@ -2977,6 +2981,22 @@ Escolha Sim antes de enviar o relatório a alguém.</translation>
             <source>The history stays on this computer.</source>
             <translation>O histórico permanece neste computador.</translation>
         </message>
+        <message>
+            <source>File manager</source>
+            <translation>Gestor de ficheiros</translation>
+        </message>
+        <message>
+            <source>Program that opens the volumes of the drives.</source>
+            <translation>Programa que abre os volumes das unidades.</translation>
+        </message>
+        <message>
+            <source>Other program…</source>
+            <translation>Outro programa…</translation>
+        </message>
+        <message>
+            <source>Select a file manager</source>
+            <translation>Escolher um gestor de ficheiros</translation>
+        </message>
     </context>
     <context>
         <name>usk::StoragePage</name>
@@ -3151,6 +3171,14 @@ Escolha Sim antes de enviar o relatório a alguém.</translation>
         <message>
             <source>Disk images (*.img *.dd *.raw)</source>
             <translation>Imagens de disco (*.img *.dd *.raw)</translation>
+        </message>
+        <message>
+            <source>Open in the file manager</source>
+            <translation>Abrir no gestor de ficheiros</translation>
+        </message>
+        <message>
+            <source>Mounts the volume first when necessary. The program is selected in the settings.</source>
+            <translation>Monta primeiro o volume, se necessário. O programa é escolhido nas definições.</translation>
         </message>
     </context>
     <context>

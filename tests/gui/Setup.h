@@ -18,6 +18,7 @@ struct SimulatedComputer
     FakeUsbInventory usb;
     FakeBlockInventory blocks;
     FakeCameraProvider cameras;
+    QList<QStringList> launched; ///< Programs that the interface started, with their arguments.
     std::unique_ptr<AppModel> model;
 
     explicit SimulatedComputer(const QString& helperMode = "success")
@@ -47,7 +48,11 @@ struct SimulatedComputer
                                                 AudioInventory(directory.filePath("proc"), directory.filePath("sys")),
                                                 directory.filePath("history.json"),
                                                 {"python3", USK_FAKE_HELPER, helperMode},
-                                                {directory.filePath("rules.d")}});
+                                                {directory.filePath("rules.d")},
+                                                [this](const QString& program, const QStringList& arguments) {
+                                                    launched << (QStringList{program} + arguments);
+                                                    return true;
+                                                }});
         refresh();
     }
     ~SimulatedComputer() { QThreadPool::globalInstance()->waitForDone(); }

@@ -20,6 +20,7 @@ Select a drive, then:
 | Copy to an image… | Copy of every byte in a file, with SHA-256 and SHA-512 | kept |
 | Test the real capacity… | Writes and reads patterns: a counterfeit drive repeats or loses them | lost |
 | Measure the speed | Sequential reading, random reading, latency | kept |
+| Open in the file manager | Shows the files of the volume, which is mounted first when necessary | kept |
 | Format, Add, Delete a partition | One partition only | lost in this partition |
 | Passphrases… | Add, change or remove a passphrase of a LUKS volume | kept |
 | Overwrite the free space… | Deleted files become unrecoverable | files kept |
@@ -110,6 +111,11 @@ recording. The page *Sound* does the same for every sound card and tests each si
 The findings explain what is unusual and what to do. *Connections* is the history of the devices, which stays on your
 computer and can be disabled in the settings. *Create a technical report* replaces serial numbers and names by
 aliases, so the file can be sent to someone.
+
+## Settings
+
+Theme, language, file manager and history of the devices. The *file manager* is the one of the desktop by default. The list
+contains the known file managers that are installed, and *Other program…* accepts any program.
 
 ## About
 

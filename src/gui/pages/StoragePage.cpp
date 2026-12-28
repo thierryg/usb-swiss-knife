@@ -4,6 +4,7 @@
 #include "core/storage/SafetyGuard.h"
 #include "core/storage/VolumeManager.h"
 #include "gui/Async.h"
+#include "gui/FileManagers.h"
 #include "gui/Theme.h"
 #include "gui/dialogs/OperationDialog.h"
 #include "gui/dialogs/StorageDialogs.h"
@@ -12,7 +13,6 @@
 #include <QFileDialog>
 #include <QHeaderView>
 #include <QMessageBox>
-#include <QProcess>
 #include <QTreeWidget>
 
 namespace usk {
@@ -112,6 +112,8 @@ QWidget* StoragePage::createVolumes()
         return result;
     };
     m_mount = button(tr("Mount"), "mount");
+    m_open = button(tr("Open in the file manager"), "openVolume");
+    m_open->setToolTip(tr("Mounts the volume first when necessary. The program is selected in the settings."));
     m_unlock = button(tr("Unlock…"), "unlock");
     m_format = button(tr("Format this partition…"), "formatPartition");
     m_add = button(tr("Add a partition…"), "add");
@@ -119,10 +121,11 @@ QWidget* StoragePage::createVolumes()
     m_passphrases = button(tr("Passphrases…"), "passphrases");
     m_wipe = button(tr("Overwrite the free space…"), "wipeFree");
     m_wipe->setToolTip(tr("The files that are already deleted will no longer be recoverable. The other files stay."));
-    card->body()->addWidget(buttonRow({m_mount, m_unlock, m_format, m_add, m_delete, m_passphrases, m_wipe}));
+    card->body()->addWidget(buttonRow({m_mount, m_open, m_unlock, m_format, m_add, m_delete, m_passphrases, m_wipe}));
 
     connect(m_volumes, &QTreeWidget::currentItemChanged, this, &StoragePage::updateActions);
     connect(m_mount, &QPushButton::clicked, this, &StoragePage::mountOrUnmount);
+    connect(m_open, &QPushButton::clicked, this, &StoragePage::openVolume);
     connect(m_unlock, &QPushButton::clicked, this, &StoragePage::unlockOrLock);
     connect(m_passphrases, &QPushButton::clicked, this, &StoragePage::editPassphrases);
     connect(m_format, &QPushButton::clicked, this, [this] {
@@ -247,6 +250,7 @@ void StoragePage::updateActions()
     const bool leaf = current && current->children.isEmpty();
     const bool readable = leaf && !current->filesystem.isEmpty() && !current->isEncrypted();
     m_mount->setEnabled(readable);
+    m_open->setEnabled(readable);
     m_mount->setText(current && current->isMounted() ? tr("Unmount") : tr("Mount"));
     const bool opened =
         current && std::ranges::any_of(current->children, [](const Volume& child) { return child.type == "crypt"; });
@@ -288,6 +292,33 @@ void StoragePage::mountOrUnmount()
                 showError(this, status.error());
             }
             m_model.refresh();
+        });
+}
+
+void StoragePage::openVolume()
+{
+    const auto current = volume();
+    if (!current) {
+        return;
+    }
+    const auto open = [this](const QString& directory) {
+        if (const auto status = FileManagers::open(m_model.services(), directory); !status) {
+            showError(this, status.error());
+        }
+    };
+    if (current->isMounted()) {
+        open(current->mountPoints.first());
+        return;
+    }
+    runAsync(
+        this, [path = current->path] { return VolumeManager::mount(path); },
+        [this, open](const Result<QString>& point) {
+            m_model.refresh();
+            if (point) {
+                open(*point);
+            } else {
+                showError(this, point.error());
+            }
         });
 }
 
@@ -375,7 +406,7 @@ void StoragePage::launch(const QString& program)
         arguments =
             program == "gnome-disks" ? QStringList{"--block-device", drive->disk.path} : QStringList{drive->disk.path};
     }
-    if (!QProcess::startDetached(path, arguments)) {
+    if (!m_model.services().launch(path, arguments)) {
         showError(this, {ErrorCode::Process, {USK_TEXT("The program %1 could not be started."), {program}}});
     }
 }

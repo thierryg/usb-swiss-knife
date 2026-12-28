@@ -1255,6 +1255,10 @@
             <source>Replace the mode with TAG+="uaccess", which is limited to the active session.</source>
             <translation>Vervang de modus door TAG+="uaccess", die beperkt is tot de actieve sessie.</translation>
         </message>
+        <message>
+            <source>%1 is not a program.</source>
+            <translation>%1 is geen programma.</translation>
+        </message>
     </context>
     <context>
         <name>usk::AboutDialog</name>
@@ -2977,6 +2981,22 @@ Kies Ja voordat u het rapport naar iemand verzendt.</translation>
             <source>The history stays on this computer.</source>
             <translation>De geschiedenis blijft op deze computer.</translation>
         </message>
+        <message>
+            <source>File manager</source>
+            <translation>Bestandsbeheer</translation>
+        </message>
+        <message>
+            <source>Program that opens the volumes of the drives.</source>
+            <translation>Programma dat de volumes van de schijven opent.</translation>
+        </message>
+        <message>
+            <source>Other program…</source>
+            <translation>Ander programma…</translation>
+        </message>
+        <message>
+            <source>Select a file manager</source>
+            <translation>Kies een bestandsbeheerder</translation>
+        </message>
     </context>
     <context>
         <name>usk::StoragePage</name>
@@ -3151,6 +3171,14 @@ Kies Ja voordat u het rapport naar iemand verzendt.</translation>
         <message>
             <source>Disk images (*.img *.dd *.raw)</source>
             <translation>Schijfimages (*.img *.dd *.raw)</translation>
+        </message>
+        <message>
+            <source>Open in the file manager</source>
+            <translation>Openen in bestandsbeheer</translation>
+        </message>
+        <message>
+            <source>Mounts the volume first when necessary. The program is selected in the settings.</source>
+            <translation>Koppelt het volume eerst aan als dat nodig is. Het programma wordt gekozen in de instellingen.</translation>
         </message>
     </context>
     <context>

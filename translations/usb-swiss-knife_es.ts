@@ -1255,6 +1255,10 @@
             <source>Replace the mode with TAG+="uaccess", which is limited to the active session.</source>
             <translation>Sustituya el modo por TAG+="uaccess", que se limita a la sesión activa.</translation>
         </message>
+        <message>
+            <source>%1 is not a program.</source>
+            <translation>%1 no es un programa.</translation>
+        </message>
     </context>
     <context>
         <name>usk::AboutDialog</name>
@@ -2977,6 +2981,22 @@ Elija Sí antes de enviar el informe a alguien.</translation>
             <source>The history stays on this computer.</source>
             <translation>El historial permanece en este equipo.</translation>
         </message>
+        <message>
+            <source>File manager</source>
+            <translation>Gestor de archivos</translation>
+        </message>
+        <message>
+            <source>Program that opens the volumes of the drives.</source>
+            <translation>Programa que abre los volúmenes de las unidades.</translation>
+        </message>
+        <message>
+            <source>Other program…</source>
+            <translation>Otro programa…</translation>
+        </message>
+        <message>
+            <source>Select a file manager</source>
+            <translation>Elegir un gestor de archivos</translation>
+        </message>
     </context>
     <context>
         <name>usk::StoragePage</name>
@@ -3151,6 +3171,14 @@ Elija Sí antes de enviar el informe a alguien.</translation>
         <message>
             <source>Disk images (*.img *.dd *.raw)</source>
             <translation>Imágenes de disco (*.img *.dd *.raw)</translation>
+        </message>
+        <message>
+            <source>Open in the file manager</source>
+            <translation>Abrir en el gestor de archivos</translation>
+        </message>
+        <message>
+            <source>Mounts the volume first when necessary. The program is selected in the settings.</source>
+            <translation>Monta primero el volumen si es necesario. El programa se elige en la configuración.</translation>
         </message>
     </context>
     <context>

@@ -1255,6 +1255,10 @@
             <source>Replace the mode with TAG+="uaccess", which is limited to the active session.</source>
             <translation>Sostituire i permessi (MODE) con TAG+="uaccess", limitato alla sessione attiva.</translation>
         </message>
+        <message>
+            <source>%1 is not a program.</source>
+            <translation>%1 non è un programma.</translation>
+        </message>
     </context>
     <context>
         <name>usk::AboutDialog</name>
@@ -2977,6 +2981,22 @@ Scegliere Sì prima di inviare il rapporto a qualcuno.</translation>
             <source>The history stays on this computer.</source>
             <translation>La cronologia resta su questo computer.</translation>
         </message>
+        <message>
+            <source>File manager</source>
+            <translation>Gestore di file</translation>
+        </message>
+        <message>
+            <source>Program that opens the volumes of the drives.</source>
+            <translation>Programma che apre i volumi delle unità.</translation>
+        </message>
+        <message>
+            <source>Other program…</source>
+            <translation>Altro programma…</translation>
+        </message>
+        <message>
+            <source>Select a file manager</source>
+            <translation>Scegli un gestore di file</translation>
+        </message>
     </context>
     <context>
         <name>usk::StoragePage</name>
@@ -3151,6 +3171,14 @@ Scegliere Sì prima di inviare il rapporto a qualcuno.</translation>
         <message>
             <source>Disk images (*.img *.dd *.raw)</source>
             <translation>Immagini disco (*.img *.dd *.raw)</translation>
+        </message>
+        <message>
+            <source>Open in the file manager</source>
+            <translation>Apri nel gestore di file</translation>
+        </message>
+        <message>
+            <source>Mounts the volume first when necessary. The program is selected in the settings.</source>
+            <translation>Se necessario, monta prima il volume. Il programma si sceglie nelle impostazioni.</translation>
         </message>
     </context>
     <context>

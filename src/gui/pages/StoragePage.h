@@ -46,6 +46,7 @@ private:
     [[nodiscard]] std::optional<Volume> volume() const;
     void execute(const StorageOperation& operation);
     void mountOrUnmount();
+    void openVolume();
     void unlockOrLock();
     void editPassphrases();
     void acquire();
@@ -59,6 +60,7 @@ private:
     QTreeWidget* m_volumes;
     QWidget* m_content;
     QPushButton* m_mount;
+    QPushButton* m_open;
     QPushButton* m_unlock;
     QPushButton* m_format;
     QPushButton* m_delete;

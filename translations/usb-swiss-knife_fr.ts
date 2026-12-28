@@ -1255,6 +1255,10 @@
             <source>Replace the mode with TAG+="uaccess", which is limited to the active session.</source>
             <translation>Remplacez le mode par TAG+="uaccess", qui est limité à la session active.</translation>
         </message>
+        <message>
+            <source>%1 is not a program.</source>
+            <translation>%1 n’est pas un programme.</translation>
+        </message>
     </context>
     <context>
         <name>usk::AboutDialog</name>
@@ -2977,6 +2981,22 @@ Choisissez Oui avant d’envoyer le rapport à quelqu’un.</translation>
             <source>The history stays on this computer.</source>
             <translation>L’historique reste sur cet ordinateur.</translation>
         </message>
+        <message>
+            <source>File manager</source>
+            <translation>Gestionnaire de fichiers</translation>
+        </message>
+        <message>
+            <source>Program that opens the volumes of the drives.</source>
+            <translation>Programme qui ouvre les volumes des disques.</translation>
+        </message>
+        <message>
+            <source>Other program…</source>
+            <translation>Autre programme…</translation>
+        </message>
+        <message>
+            <source>Select a file manager</source>
+            <translation>Choisir un gestionnaire de fichiers</translation>
+        </message>
     </context>
     <context>
         <name>usk::StoragePage</name>
@@ -3151,6 +3171,14 @@ Choisissez Oui avant d’envoyer le rapport à quelqu’un.</translation>
         <message>
             <source>Disk images (*.img *.dd *.raw)</source>
             <translation>Images disque (*.img *.dd *.raw)</translation>
+        </message>
+        <message>
+            <source>Open in the file manager</source>
+            <translation>Ouvrir dans le gestionnaire de fichiers</translation>
+        </message>
+        <message>
+            <source>Mounts the volume first when necessary. The program is selected in the settings.</source>
+            <translation>Monte d’abord le volume si nécessaire. Le programme se choisit dans les paramètres.</translation>
         </message>
     </context>
     <context>
